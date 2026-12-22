@@ -1,0 +1,157 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hannie ♡</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:#f8eee2;
+ color:#642b36;
+ font-family:Georgia,serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ text-align:center;
+}
+
+.card{
+ width:min(90%,440px);
+ padding:30px 22px;
+ background:#fffaf2;
+ border:3px solid #783846;
+ box-shadow:8px 8px 0 #d7b6a8;
+ border-radius:8px;
+}
+
+h1{font-size:32px}
+p{line-height:1.7}
+
+button{
+ background:#783846;
+ color:#fff5e9;
+ border:2px solid #783846;
+ padding:12px 22px;
+ font-size:15px;
+ cursor:pointer;
+ margin:8px;
+ border-radius:4px;
+}
+
+button:hover{background:#a45b68}
+.hidden{display:none}
+
+.envelope{
+ font-size:85px;
+ cursor:pointer;
+ animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-10px)}
+}
+
+.flower{
+ font-size:30px;
+ position:fixed;
+ animation:fall 4s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes fall{
+ from{transform:translateY(-100px) rotate(0)}
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.cake{
+ font-size:75px;
+ margin:15px;
+}
+
+.small{
+ font-size:12px;
+ opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="envelope">
+ <div class="envelope" onclick="openLetter()">💌</div>
+ <h1>A Little Surprise</h1>
+ <p>Someone special has a birthday surprise waiting...</p>
+ <button onclick="openLetter()">OPEN YOUR LETTER ♡</button>
+ <p class="small">Made with love for Hannie</p>
+</div>
+
+<div class="card hidden" id="reveal">
+ <h1>🌸 Hello Hannie! 🌸</h1>
+ <p>A little birthday surprise is waiting for you.</p>
+ <button onclick="showBirthday()">TAP TO REVEAL ✨</button>
+</div>
+
+<div class="card hidden" id="birthday">
+ <p>✦ HAPPY BIRTHDAY ✦</p>
+ <h1>Dear Hannie ♡</h1>
+ <div class="cake">🎂</div>
+ <h2>Make a wish!</h2>
+ <p>
+ May your days be filled with happiness,<br>
+ beautiful memories and endless smiles.<br>
+ You deserve all the lovely things in life.
+ </p>
+ <button onclick="celebrate()">MAKE A WISH 🕯️</button>
+ <button onclick="love()">OPEN YOUR GIFT 🎁</button>
+ <p id="message"></p>
+</div>
+
+<script>
+function flowers(){
+ for(let i=0;i<18;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.textContent=["🌸","🌷","🌼","💗","✨"][Math.floor(Math.random()*5)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(3+Math.random()*4)+"s";
+  f.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),7000);
+ }
+}
+
+function openLetter(){
+ document.getElementById("envelope").classList.add("hidden");
+ document.getElementById("reveal").classList.remove("hidden");
+ flowers();
+}
+
+function showBirthday(){
+ document.getElementById("reveal").classList.add("hidden");
+ document.getElementById("birthday").classList.remove("hidden");
+ flowers();
+}
+
+function celebrate(){
+ document.getElementById("message").innerHTML=
+ "✨ Your wish is on its way! ✨<br>Keep shining, Hannie! ♡";
+ flowers();
+}
+
+function love(){
+ document.getElementById("message").innerHTML=
+ "ERROR 404: 'NO' NOT FOUND 💗<br>Sorry, you are too special!";
+ flowers();
+}
+</script>
+
+</body>
+</html>
+```
